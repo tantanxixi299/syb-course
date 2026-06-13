@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SYB创业培训 · 费曼学习法在线课堂</title>
+<style>
+:root {
+  --primary: #1a73e8;
+  --primary-dark: #0d47a1;
+  --success: #0f9d58;
+  --danger: #ea4335;
+  --warning: #f9ab00;
+  --bg: #f8f9fa;
+  --card: #fff;
+  --text: #202124;
+  --text-light: #5f6368;
+  --border: #e0e0e0;
+  --shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.container{max-width:900px;margin:0 auto;padding:16px}
+
+/* Header */
+.header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:24px 16px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.header h1{font-size:20px;margin-bottom:4px}
+.header p{font-size:13px;opacity:.85}
+.header .author{font-size:12px;opacity:.7;margin-top:4px}
+
+/* Tabs */
+.tab-bar{display:flex;background:var(--card);border-bottom:2px solid var(--border);position:sticky;top:100px;z-index:99;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab-bar button{flex:1;min-width:70px;padding:12px 8px;border:none;background:none;font-size:13px;font-weight:600;color:var(--text-light);cursor:pointer;white-space:nowrap;transition:all .2s;border-bottom:3px solid transparent}
+.tab-bar button.active{color:var(--primary);border-bottom-color:var(--primary)}
+.tab-bar button:hover{color:var(--primary)}
+
+/* Section */
+.section{display:none;padding:20px 0}
+.section.active{display:block}
+
+/* Cards */
+.card{background:var(--card);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h3{font-size:17px;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e8f0fe}
+.card h4{font-size:15px;color:#333;margin:12px 0 8px}
+.card p{margin:6px 0;font-size:14px}
+.card ul{padding-left:20px}
+.card li{margin:4px 0;font-size:14px}
+
+/* Note content */
+.note-block{background:#fafafa;border-radius:8px;padding:16px;margin:10px 0;border-left:4px solid var(--primary)}
+.note-block.warning{border-left-color:var(--danger);background:#fef7f6}
+.note-block.success{border-left-color:var(--success);background:#f0faf5}
+.note-block.golden{border-left-color:var(--warning);background:#fffdf0}
+.note-block strong{color:var(--primary-dark)}
+.tag{display:inline-block;background:var(--primary);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;margin-right:6px;vertical-align:middle}
+.tag.danger{background:var(--danger)}
+.tag.success{background:var(--success)}
+.tag.warning{background:var(--warning);color:#333}
+
+/* Quiz */
+.quiz-card{border:2px solid var(--border);border-radius:12px;padding:20px;margin:16px 0;transition:all .3s}
+.quiz-card.correct{border-color:var(--success);background:#f0faf5}
+.quiz-card.wrong{border-color:var(--danger);background:#fef7f6}
+.quiz-card .q-num{font-weight:700;color:var(--primary);font-size:14px;margin-bottom:8px}
+.quiz-card .q-text{font-size:15px;margin-bottom:12px;font-weight:500}
+.quiz-card .options label{display:block;padding:10px 14px;margin:6px 0;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;font-size:14px}
+.quiz-card .options label:hover{background:#e8f0fe;border-color:var(--primary)}
+.quiz-card .options label.selected{background:#e8f0fe;border-color:var(--primary);font-weight:600}
+.quiz-card .options label.correct-answer{background:#e6f4ea;border-color:var(--success);color:var(--success)}
+.quiz-card .options label.wrong-answer{background:#fce8e6;border-color:var(--danger);color:var(--danger)}
+.quiz-card .explanation{margin-top:12px;padding:12px;background:#f0f7ff;border-radius:8px;font-size:13px;display:none}
+.quiz-card .explanation.show{display:block}
+.btn{display:inline-block;padding:10px 24px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-success{background:var(--success);color:#fff}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-outline{background:#fff;color:var(--primary);border:2px solid var(--primary)}
+.btn-sm{padding:6px 16px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* Wrong book */
+.wrong-item{background:#fef7f6;border:1px solid #f5c6cb;border-radius:10px;padding:14px;margin:10px 0}
+.wrong-item h4{color:var(--danger);font-size:14px}
+.wrong-item .retry-stats{font-size:12px;color:var(--text-light);margin-top:4px}
+
+/* Report */
+.report-section{margin:16px 0}
+.report-section h4{color:var(--primary);margin-bottom:8px}
+.stat-bar{height:8px;border-radius:4px;background:#e0e0e0;margin:6px 0;overflow:hidden}
+.stat-bar .fill{height:100%;border-radius:4px;transition:width .5s}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-box{background:#f8f9fa;border-radius:10px;padding:16px;text-align:center}
+.stat-box .num{font-size:28px;font-weight:700;color:var(--primary)}
+.stat-box .lbl{font-size:12px;color:var(--text-light);margin-top:4px}
+
+/* Modal */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:200;justify-content:center;align-items:center;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:#fff;border-radius:16px;padding:24px;max-width:500px;width:100%;max-height:80vh;overflow-y:auto}
+.modal-content h3{color:var(--primary);margin-bottom:12px}
+
+/* Responsive */
+@media(max-width:600px){
+  .header h1{font-size:18px}
+  .tab-bar button{font-size:12px;padding:10px 6px}
+  .stat-grid{grid-template-columns:1fr}
+}
+
+/* Day selector */
+.day-select{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.day-select button{padding:8px 16px;border:1px solid var(--border);border-radius:20px;background:#fff;font-size:13px;cursor:pointer;transition:all .2s}
+.day-select button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* Toast */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:24px;font-size:14px;z-index:300;opacity:0;transition:opacity .3s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📚 SYB创业培训 · 费曼学习法在线课堂</h1>
+  <p>2026年6月4日—7日 | 杨景云老师 / 熊艳老师</p>
+  <p class="author">笔记整理：王春尤 | 第一学习小组</p>
+</div>
+
+<div class="tab-bar" id="tabBar">
+  <button class="active" data-tab="notes">📖 课程笔记</button>
+  <button data-tab="quiz">📝 随堂测试</button>
+  <button data-tab="wrongbook">📕 错题本</button>
+  <button data-tab="report">📊 分析报告</button>
+</div>
+
+<div class="container">
+
+<!-- ============ 课程笔记 ============ -->
+<div class="section active" id="notes">
+  <div class="day-select" id="daySelect"></div>
+  <div id="notesContent"></div>
+</div>
+
+<!-- ============ 随堂测试 ============ -->
+<div class="section" id="quiz">
+  <div class="card">
+    <h3>📝 随堂测试</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:12px">测试覆盖四天课程全部核心知识点，每道题即时反馈解析。做错的题目将自动收录至错题本。</p>
+    <div class="day-select" id="quizDaySelect"></div>
+    <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span id="quizScore" style="font-weight:700;color:var(--primary)"></span>
+      <button class="btn btn-outline btn-sm" onclick="resetQuiz()">🔄 重新测试</button>
+    </div>
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ============ 错题本 ============ -->
+<div class="section" id="wrongbook">
+  <div class="card">
+    <h3>📕 错题本</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:12px">做错的题目自动收录于此，每道错题衍生3道同类型变式习题。支持反复练习直至掌握。</p>
+    <div style="margin-bottom:12px">
+      <button class="btn btn-primary btn-sm" onclick="retryAllWrong()">🔄 重做所有错题</button>
+      <button class="btn btn-outline btn-sm" onclick="clearWrongBook()" style="margin-left:8px">🗑 清空错题本</button>
+    </div>
+    <div id="wrongBookContent">
+      <p style="color:var(--text-light);text-align:center;padding:40px 0">🎉 太棒了！错题本为空，你已掌握所有知识点！</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 分析报告 ============ -->
+<div class="section" id="report">
+  <div class="card">
+    <h3>📊 错题分析报告</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:16px">系统自动分析你的错题数据，按知识点维度生成薄弱环节报告，指导精准复习方向。</p>
+    <div id="reportContent">
+      <p style="color:var(--text-light);text-align:center;padding:40px 0">暂无错题数据，请先完成随堂测试。</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- 错题弹窗 -->
+<div class="modal" id="retryModal">
+  <div class="modal-content" id="retryModalContent"></div>
+</div>
+
+<script>
+// ==================== 数据定义 ====================
+
+// 课程笔记数据
+const notesData = {
+  'day1': {
+    title: '6月4日 · 第三步：评估你的市场',
+    teacher: '杨景云老师 / 熊艳老师',
+    sections: [
+      { type: 'text', content: '<h4>一、SYB课程定位与目标</h4><p>SYB核心目标：以"实实在在开公司并让它赚钱"为最终目的。课程成果是完成一本《创业计划书》（约十步内容），满分100分，60分合格，由两名人社专家评审。</p>'},
+      { type: 'golden', content: '<strong>企业的定义（★请记住）：</strong>企业是依法设立的，以盈利为目的，从事商业产品生产和交换，或提供服务活动的经济组织。两大核心：①盈利为目的 ②依法设立。' },
+      { type: 'warning', content: '<strong>创业失败的常见原因排序：</strong>①管理不善（最主要）②缺乏技能和专业知识 ③营销问题 ④库存管理不善 ⑤意外和自然灾害。<br>⚠风险提示：创业失败最坏的状态是负债累累（如罗永浩最高负债数亿元）。即使不亏不赚，也已经算是最好的状态了。' },
+      { type: 'golden', content: '<strong>小微企业创办12字口诀：</strong>志向要大，计算要真，起步要稳。不鼓励盲目开大公司，成本越大风险越高；现在鼓励"一人公司"，把公司开小做精。' },
+      { type: 'text', content: '<h4>二、了解你的顾客</h4><p><strong>市场三要素：</strong>人（目标客户）+ 需求（真实需要）+ 购买力（支付能力）</p><p><strong>选品核心原则：</strong>找<strong>刚需且足够大</strong>的市场——刚需（不用推销客户主动买）、复购率高（持续反复购买）、市场足够大（有足够客户基数）。</p><p><strong>策略：</strong>先有客户，再找产品——分析你的100个微信好友，他们愿意找你采购什么？</p>' },
+      { type: 'warning', content: '<strong>重要原则：不要和客户争论，争赢也是输。</strong>客户被你争赢了，他不来了，还会负面传播。' },
+      { type: 'text', content: '<h4>7种市场调研方法：</h4>①经验判断法 ②观察法（最实用，混在顾客中观察）③访谈法（最有深度）④实验法（先摆摊试两天）⑤问卷法 ⑥信息检索法 ⑦AI辅助法。做市场调查不要拍脑袋决定，向任何经营三个月以上的店学习。' },
+      { type: 'text', content: '<h4>三、了解你的竞争对手</h4><p><strong>核心认知：</strong>所有能够瓜分你顾客消费预算的，都是潜在竞争对手——包括跨行业降维打击（如外卖平台vs方便面、手机摄像vs照相机）。</p><p><strong>正确态度：</strong>竞争对手不是敌人，是老师——直接学他做得好的，站在他肩膀上微创新。策略：胜者为王，剩者为王——先活下去，比竞争对手活得久。</p>' },
+      { type: 'text', content: '<h4>四、市场营销4P理论（★核心框架）</h4><p><strong>Product 产品：</strong>三层次——核心产品（基本功能）+ 形式产品（差异化选择理由）+ 附加产品（额外利益如售后配送）。产品生命周期：投放→成长→成熟→衰退。确定1-3种主打产品，不超过3种。</p>' },
+      { type: 'warning', content: '<strong>Price 价格（★重点难点）：</strong>三条基准线——成本（下限）/ 竞争对手（参考）/ 顾客愿付（上限）。定价技巧：价格锚定/价格折中/尾数定价/折扣vs立减。<br>⚠老板自己的工资也是成本，必须算进去！很多创业者年底一算，员工和供应商都赚到钱了，就老板自己没赚到。' },
+      { type: 'text', content: '<h4>Place 地点（★选址决定生死）：</h4>两层含义——经营场所+销售渠道。选址8大因素：人流量/配套设施/资源供应/劳动力/租金成本/政策/合同期/房东性质。三种渠道：直销（利润最高）/ 零售（+25%）/ 批发（层层加价）。互联网时代：懂营销可偏远选址，不懂必须靠近客户。' },
+      { type: 'text', content: '<h4>Promotion 促销：</h4>四种方式——广告/人员推销/营业推广/公共关系。小店月均广告费500-2000元，开业活动3-10万。投流原则：先确保有转化能力再加大投流（来10人有1人下单即可投流）。' },
+      { type: 'success', content: '<strong>净利润思维：</strong>毛利率约30%，净利润能有5%就已经很幸福了。做老板可以少赚，但坚决不能亏。' }
+    ]
+  },
+  'day2': {
+    title: '6月5日 · 销售预测·人员组织·法律形态',
+    teacher: '熊艳老师',
+    sections: [
+      { type: 'text', content: '<h4>一、销售预测与市场容量计算</h4><p><strong>销售预测是整本创业计划书的基石。</strong>表八（销售量预测）是最困难的，表九、表十输入基础数据后可自动计算。只有做出销售量预测，才能完成后续财务数据。</p>' },
+      { type: 'golden', content: '<strong>五大预测方法：</strong>经验预测法（有行业经验）/ 类比预测法（与周边对手类比）/ 试销预测法（试运营推算）/ 订单预测法（已有订单）/ 调查预测法（市场调研数据）。<br><strong>预测四步骤：</strong>预测全年→计算月均→考虑淡旺季调整→确定每月销售量和年总销售额。' },
+      { type: 'warning', content: '<strong>市场容量公式（★重点）：</strong>市场容量 = 你所在区域范围内所有竞争对手上一年度的年总销售额之和。不是全国/全省数据！便利店看周边3公里。<br><strong>市场占有率：</strong>你的年销售额 ÷ 市场总容量 × 100%。' },
+      { type: 'text', content: '<h4>二、人员组成与岗位职责</h4><p>小微企业四类人：<strong>企业主</strong>（核心，定组织/定计划/定目标/领导团队）、<strong>合伙人</strong>（补资金/技术/人脉）、<strong>员工</strong>（一专多能）、<strong>外部顾问</strong>（代账/法务外包）。</p>' },
+      { type: 'warning', content: '<strong>⚠夫妻店铁律：企业主只能有一个！</strong>公司章程中股份不能两人各占50%，必须有一人占大头。夫妻一起创业也要确定谁说了算，否则员工不知道该听谁的。' },
+      { type: 'text', content: '<h4>三定原则（★核心）：</h4>定岗→定责→定人。先清楚总共有多少事情要做，明确每个岗位的职责和任职要求，再确定岗位名称和人数。<br>深圳最低工资标准2520元/月，加社保约3700元/月/人——每增加一个人都意味着固定的人力成本。' },
+      { type: 'text', content: '<h4>三、员工招聘与录用</h4><p>招聘六步：明确岗位→发布信息→筛选简历→面试选拔→录用→试用/转正。</p><p><strong>录用标准（★重点）：找最合适的人，不是最优秀的人！</strong>优先级：①健康身体 ②职业道德 ③专业技能 ④沟通协调 ⑤团队合作。</p>' },
+      { type: 'golden', content: '<strong>四、企业法律形态</strong><br>小微企业常见四种：个体工商户（无限连带/经营所得个税）、个人独资企业（无限责任）、合伙企业（普通合伙人无限连带）、有限责任公司（有限责任/企业所得税）。<br><strong>★一句话记住：法人不是人，法定代表人才是人。</strong><br><strong>无限责任 vs 有限责任：</strong>注册50万欠100万→无限责任还100万，有限责任只承担50万。' }
+    ]
+  },
+  'day3': {
+    title: '6月6日 · 法律形态深化·税务筹划·沙盘实战',
+    teacher: '熊艳老师',
+    sections: [
+      { type: 'text', content: '<h4>一、AI工具学习方法论</h4><p>四步流程：千问APP录音→AI粗加工（精准提示词：身份+输出格式+内容逻辑）→课件图片合并PDF补全知识点→豆包精修定稿。核心：人工二次审核把关，AI初稿绝对不能直接使用。</p>' },
+      { type: 'warning', content: '<strong>二、企业法律形态选型结论：</strong>普通小微创业优先选择<strong>个体工商户</strong>或<strong>有限责任公司</strong>，坚决规避个人独资企业和合伙企业，避免无限负债风险。深圳一窗通全程线上秒批，最快10秒办结。' },
+      { type: 'golden', content: '<strong>三、增值税（小规模纳税人）——重中之重：</strong><br>• 普票季度销售额≤30万元：<strong>全额免征</strong>增值税及附加税<br>• 普票超出30万：<strong>全额按1%计税</strong>（非仅超额部分）<br>• 专票：<strong>只要开具就必须缴税</strong>，不能享受免税<br>• 筹划技巧：拆分订单、跨季度错开开票，卡在30万临界点以内' },
+      { type: 'text', content: '<h4>附加税费与所得税：</h4><p>附加税（城建+教育附加）基准12%，小微企业减半后综合6%。<strong>企业所得税：</strong>基准25%，小微企业优惠税率仅<strong>5%</strong>。<strong>经营所得个税：</strong>5级超额累进（5%-35%），年利润200万以内减半征收。</p>' },
+      { type: 'text', content: '<h4>四、人力资源合规：</h4>入职当日必须签劳动合同，逾期双倍工资赔偿。法定计薪天数<strong>21.75天</strong>，禁止22/26天违规折算。五险强制缴纳，公积金非强制。' },
+      { type: 'text', content: '<h4>五、SIYB沙盘实战复盘</h4><p>制造商策略：保守（官方保底80元/顶）+博弈（控量抬价，第四周消费高峰出货）。零售商策略：把握第四周消费红利，设进货底价。</p>' },
+      { type: 'success', content: '<strong>沙盘核心收获：</strong>①优先守住现金流安全（账面利润≠可用资金）②理性取舍收益，杜绝赌式追高 ③深耕稳定合作，摒弃单次比价 ④落地内控流程，用制度规避失误 ⑤常态化周期复盘。' },
+      { type: 'text', content: '<h4>六、20条创业避坑：</h4>涵盖税务/注册/用工/品牌/股权/资金/投资/公私账/合伙/融资/产品/品类/推广/客户/供应链/招人/资质/代持/报税/政策等全方位风险点。' }
+    ]
+  },
+  'day4': {
+    title: '6月7日 · 启动资金测算·折旧摊销·定价策略·利润计划',
+    teacher: '杨景云老师',
+    sections: [
+      { type: 'warning', content: '<strong>一、启动资金测算（★核心）：</strong>启动资金 = 投资（把企业开起来）+ 流动资金（使企业正常运转）。<br>• 投资类：固定资产（设备/装修/车辆）+ 无形资产 + 开办费<br>• 流动资金：原材料/工资/租金/促销费/保险/水电等<br>⚠90%的创业者都是拍脑袋决定，导致启动资金严重不足。' },
+      { type: 'text', content: '<h4>二、折旧与摊销：</h4><p><strong>折旧：</strong>固定资产因使用和时间推移而减少的价值。<strong>摊销：</strong>无形资产和开办费分期计入成本的方式。税法规定了最低折旧年限，企业可延长但不得缩短。<strong>⚠关键理解：折旧是"非现金成本"。</strong></p>' },
+      { type: 'golden', content: '<strong>三、定价策略：</strong><br><strong>成本加成定价法：</strong>售价 = 单位成本 + 单位利润。先算出单位成本（含原材料/人工/分摊房租水电等），再加期望利润。<br><strong>竞争参照定价法：</strong>参考竞争对手价格区间定价。<br>⚠很多老板忘记算自己的工资！' },
+      { type: 'text', content: '<h4>四、利润计划：</h4><p><strong>利润 = 销售收入 - 总成本</strong>，销售收入 = 销售数量 × 销售价格。成本分为固定成本（房租/折旧/固定工资）和变动成本（原材料/计件工资/包装）。<strong>净利润能有5%就已经很幸福。</strong></p>' },
+      { type: 'success', content: '<strong>学习建议：</strong>表八的销售预测是整个计划书的重中之重。折旧计算要多练习，理解"非现金成本"概念。定价不仅要算成本，还要调研竞争对手。现金流量计划是最难的部分，建议小组讨论互相检查。' }
+    ]
+  }
+};
+
+// ==================== 题库数据 ====================
+// 知识点标签体系用于错题分析
+const knowledgeMap = {
+  'market': '市场评估',
+  'customer': '顾客分析',
+  'competitor': '竞争对手',
+  '4p': '4P营销理论',
+  'price': '定价策略',
+  'place': '选址与渠道',
+  'promotion': '促销与投流',
+  'cost': '成本核算',
+  'forecast': '销售预测',
+  'org': '人员组织',
+  'legal': '法律形态',
+  'tax': '税务筹划',
+  'sandbox': '沙盘经营',
+  'capital': '启动资金',
+  'depreciation': '折旧与摊销',
+  'profit': '利润计划',
+  'hr': '人力资源',
+  'principle': '创业原则'
+};
+
+const quizBank = {
+  day1: [
+    { id:'d1q1', q:'SYB课程的核心目标是什么？', opts:['帮助找到创业想法','实实在在开公司并让它赚钱','完成毕业论文','学习企业管理理论'], ans:1, exp:'SYB区别于GYB，核心目标是"实实在在开公司并让它赚钱"，以完成《创业计划书》为成果。', tag:'principle' },
+    { id:'d1q2', q:'创业失败最主要的原因是什么？', opts:['缺乏资金','管理不善','运气不好','产品不好'], ans:1, exp:'老师明确指出管理不善是创业失败最主要的原因。即使在大企业做经理，自己创业时缺乏老板思维，决策盲目。', tag:'principle' },
+    { id:'d1q3', q:'小微企业创办的12字口诀是？', opts:['大胆投资，快速扩张，抢占市场','志向要大，计算要真，起步要稳','薄利多销，广招员工，大量备货','先亏后赚，融资为王，规模第一'], ans:1, exp:'"志向要大，计算要真，起步要稳"——不鼓励盲目开大公司，鼓励"一人公司"，把公司开小做精。', tag:'principle' },
+    { id:'d1q4', q:'市场的三个基本要素是什么？', opts:['产品、价格、渠道','人、需求、购买力','供应商、经销商、消费者','品牌、广告、促销'], ans:1, exp:'市场 = 人（目标客户）+ 需求（真实需要）+ 购买力（支付能力）。三者缺一不可。', tag:'market' },
+    { id:'d1q5', q:'选择创业项目时，应优先找什么样的市场？', opts:['最新潮的','利润最高的','刚需且足够大的','门槛最低的'], ans:2, exp:'找「刚需且足够大」的市场。刚需意味着不用过多推销客户主动买，足够大意味着有充足客户基数。', tag:'market' },
+    { id:'d1q6', q:'以下哪个产品的复购率最高？', opts:['黄金首饰','电动单车','大米/早餐','婚纱摄影'], ans:2, exp:'黄金首饰一生2-5次，电动单车3-5年一次，婚纱摄影一生1-2次。大米/早餐属于日常刚需，复购率最高。', tag:'customer' },
+    { id:'d1q7', q:'对待客户，以下哪个原则是正确的？', opts:['一定要和客户争论清楚对错','客户永远是对的，无条件服从','不要和客户争论，争赢也是输','客户要求不合理就拒绝服务'], ans:2, exp:'老师强调"不要和客户争论，争赢也是输"——客户被你争赢了，他不来了，还会负面传播。', tag:'customer' },
+    { id:'d1q8', q:'了解顾客最实用的调研方法是？', opts:['问卷调查法','经验判断法','观察法（混在顾客中观察）','AI辅助法'], ans:2, exp:'观察法最实用——混在顾客中观察购买行为。访谈法最有深度，实验法（如摆摊试两天）最直观。', tag:'customer' },
+    { id:'d1q9', q:'关于竞争对手，正确的认知是？', opts:['竞争对手是敌人，必须打败','竞争对手是老师，可以学习+微创新','无视竞争对手，做好自己','低价倾销挤走竞争对手'], ans:1, exp:'竞争对手帮我们打了样、踩了坑，让我们少走弯路。策略：学习+微创新，胜者为王、剩者为王。', tag:'competitor' },
+    { id:'d1q10', q:'4P营销理论中的四个P分别是什么？', opts:['People、Price、Place、Plan','Product、Price、Place、Promotion','Product、Profit、Plan、People','Process、Price、Place、Promotion'], ans:1, exp:'4P = Product（产品）+ Price（价格）+ Place（地点/渠道）+ Promotion（促销）。', tag:'4p' },
+    { id:'d1q11', q:'产品的三个层次从内到外依次是？', opts:['形式产品→核心产品→附加产品','核心产品→形式产品→附加产品','附加产品→形式产品→核心产品','核心产品→附加产品→形式产品'], ans:1, exp:'核心产品（基本功能）→形式产品（差异化选择理由）→附加产品（额外利益如售后配送）。核心产品同质化时拼的是后两层。', tag:'4p' },
+    { id:'d1q12', q:'定价的三条基准线中，价格上限是？', opts:['产品成本','竞争对手价格','顾客愿意支付的价格','市场均价'], ans:2, exp:'下限=成本（不能低于），参考线=竞争对手价格，上限=顾客愿意支付的价格。盈利空间=上限-下限=消费者剩余。', tag:'price' },
+    { id:'d1q13', q:'以下哪种定价技巧利用了"先展示高价再推低价"的心理？', opts:['尾数定价','价格折中','价格锚定','折扣定价'], ans:2, exp:'价格锚定：先展示150元再推99元，建立心理参照价，让顾客感觉占了便宜。尾数定价如99元而非100元，利用心理错觉。', tag:'price' },
+    { id:'d1q14', q:'创业者最容易漏算的成本是什么？', opts:['原材料成本','房租水电','老板自己的工资','员工工资'], ans:2, exp:'老师反复强调：老板自己的工资也是成本，必须算进去！很多创业者年底一算，员工和供应商都赚到钱了，就老板自己没赚到。', tag:'cost' },
+    { id:'d1q15', q:'初创企业选址，以下说法正确的是？', opts:['一定选人流量最大的地方','懂互联网营销可以选址偏远降低成本','租金越便宜越好','只能选商业区'], ans:1, exp:'懂互联网营销→选址可以偏远，只要租金便宜、网络畅通、物流方便。不懂互联网→必须靠近客户群体。', tag:'place' },
+    { id:'d1q16', q:'投流（广告投放）的正确姿势是？', opts:['一开业就大量投流','先确保有转化能力，再加大投流','投流越多越好','只投一次开业广告'], ans:1, exp:'先投200元测试，来10人有1人下单即可投流；来100个都没单，投多少都是白烧钱。先有转化能力再放大。', tag:'promotion' },
+    { id:'d1q17', q:'正常生意的毛利率大约是多少？', opts:['5%','10%','30%','60%'], ans:2, exp:'毛利率约30%，净利润能有5%就已经很幸福了。广告费通常占销售额12%-20%。', tag:'cost' },
+    { id:'d1q18', q:'净利润5%意味着什么？', opts:['生意失败了','这是一个幸福的老板','需要立刻关店','利润太低了'], ans:1, exp:'老师原话："净利润能有5%就已经很幸福了。做老板可以少赚，但坚决不能亏。"', tag:'profit' }
+  ],
+  day2: [
+    { id:'d2q1', q:'创业计划书中，哪张表是"最困难的核心"？', opts:['表九（销售与成本计划）','表十（现金流量计划）','表八（销售量预测）','表六（投资预测）'], ans:2, exp:'表八（销售量预测）是最困难的，它决定后续所有财务数据。表九、表十输入基础数据后可自动计算。', tag:'forecast' },
+    { id:'d2q2', q:'市场容量的计算范围是？', opts:['全国市场','全省市场','你所在区域范围内','全球市场'], ans:2, exp:'市场容量=你所在区域范围内所有竞争对手上一年度年销售额之和。便利店看周边3公里，制造企业看区域辐射范围。', tag:'forecast' },
+    { id:'d2q3', q:'关于夫妻店，以下哪项是正确的？', opts:['夫妻股份各占50%最公平','企业主只能有一个，必须有人占大头','夫妻谁都可以说了算','夫妻店不需要明确的管理分工'], ans:1, exp:'企业主只能有一个！公司章程中股份不能各占50%，必须有人占大头。夫妻一起创业也要确定谁说了算。', tag:'org' },
+    { id:'d2q4', q:'"三定"原则的正确顺序是？', opts:['定人→定岗→定责','定岗→定责→定人','定责→定人→定岗','定岗→定人→定责'], ans:1, exp:'定岗→定责→定人：先清楚总共有多少事情要做，明确每个岗位职责，再确定谁来担任。', tag:'org' },
+    { id:'d2q5', q:'深圳最低工资标准加上社保，一个员工的最低月成本约多少？', opts:['2000元','2520元','3700元','5000元'], ans:2, exp:'深圳最低工资2520元/月，加上社保医保约1000多元，一个人最低成本约3700元/月。', tag:'org' },
+    { id:'d2q6', q:'员工录用的首要标准是什么？', opts:['名校学历','健康的身体','丰富经验','低薪资要求'], ans:1, exp:'找最合适的人，不是最优秀的人。优先级：①健康身体 ②职业道德 ③专业技能 ④沟通协调 ⑤团队合作。', tag:'hr' },
+    { id:'d2q7', q:'关于企业法律形态，以下说法正确的是？', opts:['法人就是公司的老板','法人不是人，法定代表人才是人','个体工商户是法人','合伙企业是法人'], ans:1, exp:'法人不是人！是法律人格化的企业实体。法定代表人才是代表法人行使职权的自然人。', tag:'legal' },
+    { id:'d2q8', q:'注册50万的有限责任公司，欠债100万，需要偿还多少？', opts:['100万','50万','150万','0元'], ans:1, exp:'有限责任 = 仅以出资额为限。注册50万欠100万，只需承担50万。这就是有限责任的保护作用。', tag:'legal' },
+    { id:'d2q9', q:'销售预测的四步骤中，第三步是什么？', opts:['预测全年销售量','计算月平均销售量','考虑淡旺季调整','确定最终表八数据'], ans:2, exp:'步骤：①预测全年→②计算月均→③考虑淡旺季调整（前三个月通常达不到均值）→④确定表八数据。', tag:'forecast' },
+    { id:'d2q10', q:'小微企业组织结构图中，以下哪个岗位不应该放进去？', opts:['企业主','生产工人','外包代账公司','销售经理'], ans:2, exp:'外包的岗位不要放进组织架构图——不进图=不给他买社保。组织结构图只放内部岗位。', tag:'org' },
+    { id:'d2q11', q:'合伙人最重要的保障是什么？', opts:['口头承诺','书面协议','朋友关系','互相信任'], ans:1, exp:'合伙人一定要知根知底，必须以书面协议（不能口头）：股权分配、利益分配、分工、退出机制。亲兄弟明算账。', tag:'org' },
+    { id:'d2q12', q:'出纳岗位一般由谁来担任？', opts:['外聘专业财务','老板信任的人（亲属）','随便招一个人','兼职会计'], ans:1, exp:'出纳管现金，一般由老板信任的人（亲属）担任，不能随便外请。财务等关键岗位建议做背景调查。', tag:'org' }
+  ],
+  day3: [
+    { id:'d3q1', q:'普通小微创业应优先选择哪种法律形态？', opts:['个人独资企业','合伙企业','个体工商户或有限责任公司','股份有限公司'], ans:2, exp:'优先选择个体工商户或有限责任公司，坚决规避个人独资企业和合伙企业（无限连带责任风险极高）。', tag:'legal' },
+    { id:'d3q2', q:'小规模纳税人季度普票销售额28万元，应交增值税多少？', opts:['2800元','8400元','0元','28000元'], ans:2, exp:'季度销售额≤30万元，全额免征增值税及附加税。28万未超30万，应交0元。', tag:'tax' },
+    { id:'d3q3', q:'小规模纳税人季度普票31万元，应交增值税多少？', opts:['100元','3100元','9300元','0元'], ans:1, exp:'超出30万则全额计税：310000×1%=3100元。注意：不是仅超额部分计税，而是全额计税！', tag:'tax' },
+    { id:'d3q4', q:'小规模纳税人季度普票25万+专票6万，专票部分应交增值税多少？', opts:['0元','600元','1800元','3100元'], ans:1, exp:'专票只要开具就必须缴税：60000×1%=600元。普票25万免税（未超30万）。收票方抵多少进项税，开票方就要缴多少。', tag:'tax' },
+    { id:'d3q5', q:'小微企业（有限责任公司）的优惠企业所得税率是多少？', opts:['25%','15%','5%','0%'], ans:2, exp:'法定基准25%，小微企业优惠税率=25%×20%=5%。高新技术企业优惠税率15%。', tag:'tax' },
+    { id:'d3q6', q:'法定月计薪天数是多少天？', opts:['30天','26天','22天','21.75天'], ans:3, exp:'法定月计薪天数为21.75天，禁止按22天、26天违规折算薪资。工资必须以货币形式发放。', tag:'hr' },
+    { id:'d3q7', q:'员工入职后，劳动合同应在什么时候签订？', opts:['一个月内','入职当日','试用期结束后','三个月内'], ans:1, exp:'入职当日必须签订劳动合同，逾期未签订，企业需承担双倍工资赔付风险。', tag:'hr' },
+    { id:'d3q8', q:'沙盘模拟中，制造商的官方保底收购价是多少？', opts:['40元/顶','80元/顶','90元/顶','110元/顶'], ans:1, exp:'官方收购（保底）：每周限收3顶，固定80元/顶，无坏账、零风险。这是制造商最安全的出货渠道。', tag:'sandbox' },
+    { id:'d3q9', q:'沙盘经营中最核心的生存法则是什么？', opts:['追求最大利润','优先守住现金流安全','快速扩张规模','大量囤货待涨'], ans:1, exp:'账面利润≠可用资金，回款滞后易造成停业。所有经营决策必须以现金流稳健为第一准则。', tag:'sandbox' },
+    { id:'d3q10', q:'深圳一窗通企业注册的最快审核时效是多少？', opts:['24小时','2小时','10秒','7个工作日'], ans:2, exp:'合规资料最快10秒秒批办结，最晚2小时内出审核结果。支持内资有限公司、个体工商户全流程秒批。', tag:'legal' },
+    { id:'d3q11', q:'以下哪种行为属于绝对禁止的合规红线？', opts:['使用AI辅助市场调研','网上搜索竞争对手信息','仿牌售卖假冒货品','向朋友咨询行业情况'], ans:2, exp:'知识产权红线：严禁仿牌、售卖假冒货品（例：仿泡泡玛特，小额营收仍没收货品+处罚）。', tag:'legal' },
+    { id:'d3q12', q:'沙盘模拟中，每周固定刚性支出是多少？', opts:['50元','110元','200元','250元'], ans:1, exp:'每周固定刚性支出110元（周六扣除），包括房租等不可削减的固定成本。月末还需还本付息250元。', tag:'sandbox' }
+  ],
+  day4: [
+    { id:'d4q1', q:'启动资金分为哪两大类？', opts:['固定资产和无形资产','投资和流动资金','自有资金和借贷资金','设备资金和装修资金'], ans:1, exp:'启动资金 = 投资（把企业开起来：固定资产/无形资产/开办费）+ 流动资金（使企业正常运转：原材料/工资/租金等）。', tag:'capital' },
+    { id:'d4q2', q:'关于折旧，以下说法正确的是？', opts:['折旧是实际现金支出','折旧是一种非现金成本','折旧就是贬值','折旧可以忽略不计'], ans:1, exp:'折旧是固定资产因使用和时间推移而减少的价值，是一种"非现金成本"——虽然不计入现金流出，但必须分摊到成本中。', tag:'depreciation' },
+    { id:'d4q3', q:'税法规定的最低折旧年限，企业可以？', opts:['随意缩短','根据实际情况延长，但不得短于规定','必须严格按规定','可以随意调整'], ans:1, exp:'税法规定的是最低年限，企业可根据实际情况延长折旧年限，但不得短于规定年限。', tag:'depreciation' },
+    { id:'d4q4', q:'成本加成定价法的公式是？', opts:['售价=成本×2','售价=单位成本+单位利润','售价=竞争对手价格-10%','售价=顾客心理价位'], ans:1, exp:'成本加成定价法：售价 = 单位成本 + 单位利润。先算出单位成本（含原材料/人工/分摊），再加期望利润。', tag:'price' },
+    { id:'d4q5', q:'利润的基本计算公式是？', opts:['利润=销售收入-进货成本','利润=销售收入-总成本','利润=销售量×单价','利润=毛利-广告费'], ans:1, exp:'利润 = 销售收入 - 总成本，销售收入 = 销售数量 × 销售价格。总成本包括固定成本和变动成本。', tag:'profit' },
+    { id:'d4q6', q:'创业计划书中，哪两张表属于投资和流动资金的预测表？', opts:['表八和表九','表六和表七','表九和表十','表五和表六'], ans:1, exp:'表六=投资预测表（固定资产/无形资产/开办费），表七=流动资金预测表（原材料/工资/租金/促销费等）。', tag:'capital' },
+    { id:'d4q7', q:'无形资产的分期计入成本方式叫做什么？', opts:['折旧','摊销','减值','报废'], ans:1, exp:'摊销：无形资产（如专利/商标/软件）和开办费分期计入成本的方式。折旧对应固定资产，摊销对应无形资产。', tag:'depreciation' },
+    { id:'d4q8', q:'以下哪项属于变动成本？', opts:['房租','设备折旧','原材料','管理人员工资'], ans:2, exp:'变动成本随产量变化：原材料/计件工资/包装材料。固定成本不随产量变化：房租/折旧/固定工资。', tag:'cost' }
+  ]
+};
+
+// 变式习题生成器：每道错题衍生3道同知识点的变式题
+function generateVariants(wrongItem) {
+  const tag = wrongItem.tag;
+  const variants = {
+    'principle': [
+      { q:'创业失败最坏的状态是什么？', opts:['不赚不亏','负债累累','略有盈利','关门歇业'], ans:1, exp:'老师警告：创业失败最坏的状态是负债累累（如罗永浩最高负债数亿元）。不亏不赚已算最好的状态。' },
+      { q:'SYB区别于GYB的关键是什么？', opts:['SYB更简单','GYB帮助找到创业想法，SYB帮助开公司赚钱','两者完全一样','GYB更高级'], ans:1, exp:'GYB仅帮助找到创业想法，SYB以"实实在在开公司并让它赚钱"为最终目的。' },
+      { q:'关于"一人公司"，以下说法正确的是？', opts:['不合法','是现在鼓励的方向，把公司开小做精','赚不到钱','不能注册'], ans:1, exp:'现在鼓励"一人公司"，把公司开小做精。不鼓励盲目开大公司，成本越大风险越高。' }
+    ],
+    'market': [
+      { q:'如果周边人没有购买力，以下哪种产品也难以卖出？', opts:['大米','黄金首饰','饮用水','方便面'], ans:1, exp:'市场三要素缺一不可：即使黄金再好，周边人没有购买力也卖不出去。人+需求+购买力三者缺一不可。' },
+      { q:'以下哪项不是选品的核心原则？', opts:['刚需','复购率高','足够大','利润最高'], ans:3, exp:'选品三大原则是：刚需、复购率高、市场足够大。利润高不等于好项目。' },
+      { q:'"先有客户，再找产品"意味着？', opts:['先租店面再想卖什么','先分析朋友圈的采购需求，再确定产品方向','先大量备货再找客户','先打广告再定产品'], ans:1, exp:'分析你的100个微信好友，他们愿意找你采购什么？基于客户需求和购买力来确定产品方向。' }
+    ],
+    'customer': [
+      { q:'关于客户调研，以下做法正确的是？', opts:['只做线上问卷','直接租房开店试','先摆摊试试，观察真实客户反应','拍脑袋决定'], ans:2, exp:'老师反复强调：不要拍脑袋决定，不要急着租房子，先在周边摆摊试试。向经营三个月以上的店学习。' },
+      { q:'保健品销售记录客户使用周期的目的是？', opts:['了解客户收入','快用完时主动上门推销','统计客户年龄','做学术研究'], ans:1, exp:'一罐蛋白粉每天两勺多久喝完→快喝完时主动上门推销。了解购买频率才能精准把握销售时机。' },
+      { q:'客户满意带来的正向循环是什么？', opts:['客户满意→客户不来了','客户满意→口碑传播→转介绍→更多新客户','客户满意→可以涨价','客户满意→不需要促销'], ans:1, exp:'顾客满意→口碑传播→转介绍→更多新客户。没有顾客企业就会倒闭，顾客是企业的根本。' }
+    ],
+    'competitor': [
+      { q:'以下哪项不是正确对待竞争对手的方式？', opts:['学习对手优点','站在对手肩膀上微创新','低价倾销挤走对手','分析对手踩过的坑'], ans:2, exp:'竞争对手是老师不是敌人，学习+微创新才是正解。低价倾销伤敌一千自损八百。' },
+      { q:'关于竞争范围，以下哪项属于跨行降维打击？', opts:['同一条街的两家奶茶店','外卖平台冲击方便面销量','两家相邻的便利店','同品牌不同分店'], ans:1, exp:'所有能瓜分你顾客消费预算的都是竞争对手，包括跨行业。外卖平台vs方便面是典型案例。' },
+      { q:'了解竞争对手最直接有效的方法是？', opts:['看新闻','实地体验+伪装接触','猜测','网上看评论'], ans:1, exp:'伪装接触法（扮成顾客/供应商/同行）+实地体验法最直接有效。亲自上门看装修、流程、员工状态。' }
+    ],
+    '4p': [
+      { q:'产品生命周期中，销量和利润达到顶峰的是哪个阶段？', opts:['投放期','成长期','成熟期','衰退期'], ans:2, exp:'产品生命周期：投放期→成长期→成熟期（顶峰）→衰退期。成熟期后必须持续微创新。' },
+      { q:'当核心产品同质化严重时，应该拼什么？', opts:['降价','形式产品和附加产品的差异化','放弃该产品','增加核心功能'], ans:1, exp:'核心产品同质化时拼形式产品（品质/包装/品牌）+附加产品（售后/配送/培训）的差异化。' },
+      { q:'创业初期，建议确定几种主打产品？', opts:['越多越好','1-3种','至少10种','不做产品'], ans:1, exp:'确定1-3种能给企业带来最大利润的产品或服务，不要超过3种。方向太多反而赚不到钱。' }
+    ],
+    'price': [
+      { q:'以下哪种定价方法是以成本为基础的？', opts:['竞争参照法','成本加成法','心理定价法','渗透定价法'], ans:1, exp:'成本加成定价法：先算单位成本（含所有成本包括老板工资），再加期望利润=售价。' },
+      { q:'99元而非100元的定价策略叫什么？', opts:['价格锚定','价格折中','尾数定价','折扣定价'], ans:2, exp:'尾数定价：99元而非100元，9.9元而非10元——心理上感觉更便宜一档。' },
+      { q:'低价商品和高价商品分别适合用什么促销表述？', opts:['都用打折','低价用"打X折"，高价用"立减X元"','都用立减','低价用立减，高价用打折'], ans:1, exp:'低价时用"打X折"感知让利大，高价时用"立减X元"更直观。如1000元立减200元比打8折更有冲击力。' }
+    ],
+    'place': [
+      { q:'以下哪种分销渠道利润最高？', opts:['批发','零售','直销','代理'], ans:2, exp:'直销利润最高（产品直达消费者），但需要强销售能力。零售需给零售商约25%利润，批发层层加价。' },
+      { q:'学校周边最适合的业态不包括？', opts:['文具店','早餐店','教培机构','高端珠宝店'], ans:3, exp:'学校周边适合文具/零食/早餐/教培/饮品/烘焙。高端珠宝店客群不匹配。' },
+      { q:'如果装修投入超过20万，对选址合同有什么要求？', opts:['随便签一年','合同期必须签长，防止房东涨租','不需要签合同','越短越好'], ans:1, exp:'装修成本越高合同期要越长。案例：深圳餐厅投入60万装修，房东第二年要10万"喝茶费"，不给就搬走。' }
+    ],
+    'promotion': [
+      { q:'小店每月最低广告费预算约多少？', opts:['0元','500-2000元','10000元','50000元'], ans:1, exp:'小店/小公司月均广告费500-2000元是最低标准。很多创业者只算开业一次广告，忽略了后续持续投入。' },
+      { q:'以下哪种促销方式不以直接销售为目的？', opts:['广告','人员推销','营业推广','公共关系'], ans:3, exp:'公共关系不以销售为目的，旨在提升品牌形象——赞助活动、媒体曝光、公益活动等，属于品牌投资。' },
+      { q:'电商投流前3个月，日均投流成本约多少？', opts:['0元','50元','300元','1000元'], ans:2, exp:'电商投流前3个月约300元/天=9000元/月，稳定期约50-100元/天。先测试转化率再加大投流。' }
+    ],
+    'cost': [
+      { q:'以下哪项不属于创业者常见的成本核算误区？', opts:['忘记算老板工资','忘记分摊装修成本','忘记纳入广告费','把利润算得太低'], ans:3, exp:'常见误区：忘算自己工资/装修分摊/广告费/损耗。把利润算低不是误区，反而是保守的好习惯。' },
+      { q:'广告费通常占销售额的多少？', opts:['1%-3%','12%-20%','30%-40%','50%以上'], ans:1, exp:'广告费通常占销售额的12%-20%。这是很多创业者严重低估的一项成本。' },
+      { q:'"宁可不赚钱，坚决不亏钱"意味着什么？', opts:['不做任何投资','所有成本必须算进销售价格里','不招员工','不租店面'], ans:1, exp:'所有成本（产品/运营/营销/老板工资/目标利润）必须算进定价里，售价必须覆盖全部成本。' }
+    ],
+    'forecast': [
+      { q:'市场容量公式中的"区域范围"，对于便利店来说通常是多少？', opts:['全国','全省','周边3公里','整个城市'], ans:2, exp:'便利店看周边3公里，制造型企业看区域辐射范围。不要算全国/全省数据。' },
+      { q:'初创企业前三个月的销售量通常？', opts:['远超月均水平','达到月均水平','达不到月均水平','与月均持平'], ans:2, exp:'初创前三个月通常达不到平均销量，需要根据行业特点和促销等因素适当调整预测。' },
+      { q:'以下哪种预测方法最适合初创小企业？', opts:['订单预测法','试销预测法','大数据分析法','专家预测法'], ans:1, exp:'试销预测法：试运营一段时间，根据实际销量推算——最适合初创小企业、新店开业。' }
+    ],
+    'org': [
+      { q:'小微企业组织结构图应该用什么连接岗位？', opts:['箭头','线段','虚线','不需要连接'], ans:1, exp:'用线段连接，不要用箭头。有框框住每个岗位，超过1人的标注人数。外包岗位不放进去。' },
+      { q:'关于合伙人，以下说法错误的是？', opts:['应知根知底','需书面协议','可以口头约定分红','需约定退出机制'], ans:2, exp:'合伙人必须以书面协议（不能口头）：股权分配、利益分配、分工、退出机制。亲兄弟明算账。' },
+      { q:'招聘六步中，第四步是什么？', opts:['明确岗位','发布信息','筛选简历','面试选拔'], ans:3, exp:'招聘六步：①明确岗位→②发布信息→③筛选简历→④面试选拔→⑤录用→⑥试用/转正。' }
+    ],
+    'legal': [
+      { q:'个体工商户承担什么责任？', opts:['有限责任','无限连带责任','无责任','部分责任'], ans:1, exp:'个体工商户承担无限连带责任，个人/家庭财产兜底偿债。有限责任公司才是有限责任。' },
+      { q:'利润分配的最新规定是按什么比例分红？', opts:['认缴出资比例','实缴出资比例','平均分配','按职位高低'], ans:1, exp:'教材未更新：最新规定按实缴出资比例分红，而非认缴比例。这是重要更新。' },
+      { q:'一人有限公司的特别注意点是什么？', opts:['可以随意混用公私账户','必须证明公私财产严格分开','不需要做账','不需要交税'], ans:1, exp:'如果不能证明公司财产与个人财产严格分开，要承担更多责任。建议注册两人以上的有限公司更稳妥。' }
+    ],
+    'tax': [
+      { q:'附加税费的计税基数是什么？', opts:['销售收入','利润','实际缴纳的增值税额','成本'], ans:2, exp:'附加税（城建税+教育附加）以企业实际缴纳的增值税额为计税基数，无增值税则无需缴纳附加税。' },
+      { q:'年利润90万的小微有限责任公司，企业所得税约多少？', opts:['225000元','45000元','13500元','0元'], ans:1, exp:'900000×5%=45000元。小微企业优惠税率=25%×20%=5%。' },
+      { q:'为享受增值税免税优惠，可以采取什么策略？', opts:['多开专票','拆分订单、跨季度错开开票','一次性开大额发票','不开发票'], ans:1, exp:'拆分订单、跨季度错开开票，卡在季度30万临界点以内。但必须合法合规。' }
+    ],
+    'sandbox': [
+      { q:'沙盘中，赊销市场的风险是什么？', opts:['价格太低','存在全额坏账风险','数量有限','需要排队'], ans:1, exp:'赊销市场90元/顶高价但回款随机，存在全额坏账风险。制造商应优先官方收购（保底无风险）。' },
+      { q:'沙盘经营中，为什么不能僵持惜售？', opts:['会被罚款','行情波动下优先落袋为安','会被同行嘲笑','违反规则'], ans:1, exp:'切勿为博取超额收益僵持惜售，行情波动下优先现货落地回款，落袋为安规避库存滞销亏损。' },
+      { q:'制造商博弈策略的核心是什么？', opts:['大量生产','同行结盟控量抬升市场价','降价促销','囤积原材料'], ans:1, exp:'博弈方案：同行结盟控量，前期少供货抬升市场价，第四周消费高峰期集中出货。' }
+    ],
+    'capital': [
+      { q:'以下哪项属于投资类资金（非流动资金）？', opts:['原材料采购','员工工资','设备购买','促销费用'], ans:2, exp:'设备购买属于投资类（固定资产）。原材料/工资/促销费属于流动资金。投资=开起来，流动=转起来。' },
+      { q:'90%的创业者面临什么问题？', opts:['资金过剩','拍脑袋决定导致启动资金严重不足','不知道做什么','员工太多'], ans:1, exp:'老师指出：90%的创业者都是拍脑袋决定，导致启动资金严重不足。必须先认真测算。' },
+      { q:'创业计划书表七是什么内容？', opts:['投资预测表','流动资金预测表','销售预测表','现金流量计划'], ans:1, exp:'表六=投资预测表，表七=流动资金预测表，表八=销售量预测，表九=销售与成本计划，表十=现金流量计划。' }
+    ],
+    'depreciation': [
+      { q:'开办费应如何计入成本？', opts:['一次性扣除','分期摊销','不处理','年底扣除'], ans:1, exp:'开办费属于无形资产类，应分期摊销计入成本。摊销=无形资产和开办费分期计入成本的方式。' },
+      { q:'固定资产的最低折旧年限由谁规定？', opts:['企业自行决定','税法规定','行业协会','银行'], ans:1, exp:'税法规定了各类固定资产的最低折旧年限。企业可根据实际情况延长，但不得短于规定年限。' },
+      { q:'折旧为什么被称为"非现金成本"？', opts:['因为不需要付钱','因为不计入成本','因为实际不产生现金流出（购买时已支付）','因为可以忽略'], ans:2, exp:'折旧不产生当期现金流出（购买固定资产时已一次性支付），但必须分摊计入每期成本，影响利润但不影响现金流。' }
+    ],
+    'profit': [
+      { q:'以下哪项属于固定成本？', opts:['原材料','计件工资','房租','包装材料'], ans:2, exp:'固定成本不随产量变化：房租/折旧/固定工资。变动成本随产量变化：原材料/计件工资/包装材料。' },
+      { q:'利润计划中，销售收入的计算公式是？', opts:['销售收入=成本+利润','销售收入=销售数量×销售价格','销售收入=总资产-负债','销售收入=现金流入'], ans:1, exp:'销售收入 = 销售数量 × 销售价格。利润 = 销售收入 - 总成本。' },
+      { q:'以下哪个不是现金流量计划的重要性？', opts:['避免资金链断裂','确保有足够现金支付账单','可以忽略，只看利润','预判资金缺口'], ans:2, exp:'现金流量计划是最难但最重要的部分——账面利润≠可用资金，现金流断裂是企业倒闭的直接原因。' }
+    ],
+    'hr': [
+      { q:'以下哪项不属于"五险"？', opts:['养老保险','医疗保险','住房公积金','工伤保险'], ans:2, exp:'五险=养老/医疗/失业/工伤/生育，为法定强制缴纳。公积金非强制。' },
+      { q:'工资发放的合规要求是？', opts:['可以用实物抵扣','必须以货币形式发放','可以延期发放','可以随意克扣'], ans:1, exp:'工资必须以货币形式发放，不得以实物、货品抵扣。法定计薪天数为21.75天。' },
+      { q:'面试问题"你对加班的看法"测试的是什么？', opts:['专业技能','承受工作压力的态度','学历水平','家庭背景'], ans:1, exp:'每个面试问题都有动机。"对加班的看法"测试求职者承受工作压力的态度和工作积极性。' }
+    ]
+  };
+
+  const pool = variants[tag] || variants['principle'];
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, 3).map((v,i) => ({
+    id: `v_${wrongItem.id}_${i}`,
+    q: v.q,
+    opts: v.opts,
+    ans: v.ans,
+    exp: v.exp,
+    tag: tag,
+    parentId: wrongItem.id
+  }));
+}
+
+// ==================== 应用状态 ====================
+let wrongBook = JSON.parse(localStorage.getItem('syb_wrongbook') || '[]');
+let quizState = {};
+
+function saveWrongBook() {
+  localStorage.setItem('syb_wrongbook', JSON.stringify(wrongBook));
+}
+
+function addToWrongBook(quizItem) {
+  const exists = wrongBook.find(w => w.id === quizItem.id);
+  if (!exists) {
+    wrongBook.push({
+      id: quizItem.id,
+      q: quizItem.q,
+      opts: quizItem.opts,
+      ans: quizItem.ans,
+      exp: quizItem.exp,
+      tag: quizItem.tag,
+      variants: generateVariants(quizItem),
+      variantResults: {},
+      retryCount: 0,
+      mastered: false
+    });
+  } else {
+    exists.retryCount++;
+  }
+  saveWrongBook();
+}
+
+function clearWrongBook() {
+  wrongBook = [];
+  saveWrongBook();
+  renderWrongBook();
+  renderReport();
+  showToast('错题本已清空');
+}
+
+// ==================== 渲染函数 ====================
+
+// 笔记渲染
+function renderNotes() {
+  const daySelect = document.getElementById('daySelect');
+  const content = document.getElementById('notesContent');
+  let currentDay = daySelect.querySelector('.active')?.dataset.day || 'day1';
+
+  daySelect.innerHTML = Object.entries(notesData).map(([k,v]) =>
+    `<button data-day="${k}" class="${k===currentDay?'active':''}" onclick="switchNoteDay('${k}')">${v.title.split('·')[0]}</button>`
+  ).join('');
+
+  const day = notesData[currentDay];
+  let html = `<div class="card"><h3>${day.title}</h3><p style="color:var(--text-light);font-size:13px">授课：${day.teacher}</p>`;
+  day.sections.forEach(s => {
+    let cls = 'note-block';
+    if (s.type === 'warning') cls += ' warning';
+    else if (s.type === 'golden') cls += ' golden';
+    else if (s.type === 'success') cls += ' success';
+    html += `<div class="${cls}">${s.content}</div>`;
+  });
+  html += '</div>';
+  content.innerHTML = html;
+}
+
+function switchNoteDay(day) {
+  document.querySelectorAll('#daySelect button').forEach(b => b.classList.remove('active'));
+  document.querySelector(`#daySelect button[data-day="${day}"]`).classList.add('active');
+  renderNotes();
+}
+
+// 测试渲染
+function renderQuiz() {
+  const daySelect = document.getElementById('quizDaySelect');
+  const container = document.getElementById('quizContainer');
+  const scoreEl = document.getElementById('quizScore');
+
+  let currentDay = daySelect.querySelector('.active')?.dataset.day || 'day1';
+  daySelect.innerHTML = Object.keys(quizBank).map(k =>
+    `<button data-day="${k}" class="${k===currentDay?'active':''}" onclick="switchQuizDay('${k}')">${k==='day1'?'6/4':k==='day2'?'6/5':k==='day3'?'6/6':'6/7'}</button>`
+  ).join('');
+
+  const questions = quizBank[currentDay];
+  if (!quizState[currentDay]) {
+    quizState[currentDay] = questions.map(q => ({ answered: false, correct: null, selected: null }));
+  }
+  const state = quizState[currentDay];
+  const answered = state.filter(s => s.answered).length;
+  const correct = state.filter(s => s.correct === true).length;
+  scoreEl.textContent = `📊 ${currentDay==='day1'?'6/4':currentDay==='day2'?'6/5':currentDay==='day3'?'6/6':'6/7'} 进度：${answered}/${questions.length} | 正确：${correct}`;
+
+  let html = '';
+  questions.forEach((q, i) => {
+    const s = state[i];
+    let cls = 'quiz-card';
+    if (s.correct === true) cls += ' correct';
+    if (s.correct === false) cls += ' wrong';
+    html += `<div class="${cls}" id="quiz-${currentDay}-${i}">`;
+    html += `<div class="q-num">第 ${i+1} 题 <span class="tag">${knowledgeMap[q.tag]||q.tag}</span></div>`;
+    html += `<div class="q-text">${q.q}</div>`;
+    html += '<div class="options">';
+    q.opts.forEach((o, j) => {
+      let optCls = '';
+      if (s.answered) {
+        if (j === q.ans) optCls = 'correct-answer';
+        if (j === s.selected && s.selected !== q.ans) optCls = 'wrong-answer';
+      } else if (s.selected === j) {
+        optCls = 'selected';
+      }
+      html += `<label class="${optCls}" onclick="${s.answered?'':'selectAnswer(\''+currentDay+'\','+i+','+j+')'}">${String.fromCharCode(65+j)}. ${o}</label>`;
+    });
+    html += '</div>';
+    html += `<div class="explanation ${s.answered?'show':''}">${s.correct ? '✅ 回答正确！' : '❌ 回答错误。正确答案是 ' + String.fromCharCode(65+q.ans)}<br>💡 ${q.exp}</div>`;
+    html += '</div>';
+  });
+  container.innerHTML = html;
+}
+
+function switchQuizDay(day) {
+  document.querySelectorAll('#quizDaySelect button').forEach(b => b.classList.remove('active'));
+  document.querySelector(`#quizDaySelect button[data-day="${day}"]`).classList.add('active');
+  renderQuiz();
+}
+
+function selectAnswer(day, idx, selected) {
+  const q = quizBank[day][idx];
+  const correct = selected === q.ans;
+  quizState[day][idx] = { answered: true, correct, selected };
+
+  if (!correct) {
+    addToWrongBook(q);
+  }
+
+  renderQuiz();
+  renderWrongBook();
+  renderReport();
+}
+
+function resetQuiz() {
+  const daySelect = document.getElementById('quizDaySelect');
+  const currentDay = daySelect.querySelector('.active')?.dataset.day || 'day1';
+  quizState[currentDay] = quizBank[currentDay].map(() => ({ answered: false, correct: null, selected: null }));
+  renderQuiz();
+}
+
+// 错题本渲染
+function renderWrongBook() {
+  const container = document.getElementById('wrongBookContent');
+  if (wrongBook.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-light);text-align:center;padding:40px 0">🎉 太棒了！错题本为空，你已掌握所有知识点！</p>';
+    return;
+  }
+  let html = '';
+  wrongBook.forEach((w, wi) => {
+    const masteredIcon = w.mastered ? '✅ 已掌握' : '';
+    const totalVariants = w.variants.length;
+    const doneVariants = Object.keys(w.variantResults).length;
+    html += `<div class="wrong-item" id="wrong-${wi}">`;
+    html += `<h4>错题 #${wi+1} <span class="tag danger">${knowledgeMap[w.tag]||w.tag}</span> ${masteredIcon}</h4>`;
+    html += `<p style="font-size:13px;margin:6px 0">${w.q}</p>`;
+    html += `<p style="font-size:12px;color:var(--text-light)">正确答案：${String.fromCharCode(65+w.ans)} | 变式进度：${doneVariants}/${totalVariants} | 重做次数：${w.retryCount}</p>`;
+    html += `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">`;
+    html += `<button class="btn btn-primary btn-sm" onclick="retrySingleWrong(${wi})">🔄 重做此题</button>`;
+    if (doneVariants > 0) {
+      html += `<button class="btn btn-outline btn-sm" onclick="retryVariants(${wi})">📝 重做变式题 (${doneVariants}/${totalVariants})</button>`;
+    }
+    html += `<button class="btn btn-danger btn-sm" onclick="removeWrong(${wi})">✕ 移除</button>`;
+    html += '</div></div>';
+  });
+  container.innerHTML = html;
+}
+
+function removeWrong(idx) {
+  wrongBook.splice(idx, 1);
+  saveWrongBook();
+  renderWrongBook();
+  renderReport();
+  showToast('已从错题本移除');
+}
+
+function retrySingleWrong(idx) {
+  const item = wrongBook[idx];
+  const modal = document.getElementById('retryModal');
+  const content = document.getElementById('retryModalContent');
+  content.innerHTML = `
+    <h3>🔄 重做错题</h3>
+    <p style="margin:12px 0;font-weight:500">${item.q}</p>
+    <div id="retryOptions" style="margin:8px 0">
+      ${item.opts.map((o,i) => `<label style="display:block;padding:10px 14px;margin:6px 0;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer" onclick="checkRetry(${idx},${i})">${String.fromCharCode(65+i)}. ${o}</label>`).join('')}
+    </div>
+    <div id="retryResult" style="margin-top:12px;display:none"></div>
+    <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="closeModal()">关闭</button>
+  `;
+  modal.classList.add('show');
+}
+
+function checkRetry(idx, selected) {
+  const item = wrongBook[idx];
+  const correct = selected === item.ans;
+  const result = document.getElementById('retryResult');
+  const options = document.querySelectorAll('#retryOptions label');
+  options.forEach((l,i) => {
+    l.style.pointerEvents = 'none';
+    if (i === item.ans) l.style.background = '#e6f4ea';
+    if (i === selected && !correct) l.style.background = '#fce8e6';
+  });
+  if (correct) {
+    result.innerHTML = '<p style="color:#0f9d58">✅ 回答正确！</p><p style="font-size:13px">💡 ' + item.exp + '</p>';
+    item.retryCount++;
+    // 检查是否所有变式也都完成了
+    const allVariantsDone = item.variants.every(v => item.variantResults[v.id] === true);
+    if (allVariantsDone && item.variantResults['_original'] === true) {
+      item.mastered = true;
+    }
+    item.variantResults['_original'] = true;
+    saveWrongBook();
+    renderWrongBook();
+    renderReport();
+  } else {
+    result.innerHTML = `<p style="color:#ea4335">❌ 回答错误。正确答案是 ${String.fromCharCode(65+item.ans)}</p><p style="font-size:13px">💡 ${item.exp}</p>`;
+    item.retryCount++;
+    item.variantResults['_original'] = false;
+    saveWrongBook();
+  }
+  result.style.display = 'block';
+}
+
+function retryVariants(idx) {
+  const item = wrongBook[idx];
+  const modal = document.getElementById('retryModal');
+  const content = document.getElementById('retryModalContent');
+  const undoneVariants = item.variants.filter(v => item.variantResults[v.id] !== true);
+  if (undoneVariants.length === 0) {
+    content.innerHTML = '<h3>🎉 全部变式题已完成！</h3><button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="closeModal()">关闭</button>';
+    modal.classList.add('show');
+    return;
+  }
+  const v = undoneVariants[0];
+  content.innerHTML = `
+    <h3>📝 变式习题 <span class="tag">${knowledgeMap[v.tag]||v.tag}</span></h3>
+    <p style="margin:12px 0;font-weight:500">${v.q}</p>
+    <div id="variantOptions" style="margin:8px 0">
+      ${v.opts.map((o,i) => `<label style="display:block;padding:10px 14px;margin:6px 0;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer" onclick="checkVariant(${idx},'${v.id}',${i})">${String.fromCharCode(65+i)}. ${o}</label>`).join('')}
+    </div>
+    <div id="variantResult" style="margin-top:12px;display:none"></div>
+    <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="closeModal()">关闭</button>
+  `;
+  modal.classList.add('show');
+}
+
+function checkVariant(idx, variantId, selected) {
+  const item = wrongBook[idx];
+  const v = item.variants.find(v => v.id === variantId);
+  const correct = selected === v.ans;
+  const result = document.getElementById('variantResult');
+  const options = document.querySelectorAll('#variantOptions label');
+  options.forEach((l,i) => {
+    l.style.pointerEvents = 'none';
+    if (i === v.ans) l.style.background = '#e6f4ea';
+    if (i === selected && !correct) l.style.background = '#fce8e6';
+  });
+  if (correct) {
+    result.innerHTML = '<p style="color:#0f9d58">✅ 回答正确！</p><p style="font-size:13px">💡 ' + v.exp + '</p>';
+    item.variantResults[v.id] = true;
+    // 检查是否全部完成
+    const allDone = item.variants.every(vv => item.variantResults[vv.id] === true);
+    const origDone = item.variantResults['_original'] === true;
+    if (allDone && origDone) item.mastered = true;
+    saveWrongBook();
+    renderWrongBook();
+    renderReport();
+    // 自动跳到下一道
+    setTimeout(() => {
+      closeModal();
+      setTimeout(() => retryVariants(idx), 300);
+    }, 800);
+  } else {
+    result.innerHTML = `<p style="color:#ea4335">❌ 回答错误。正确答案是 ${String.fromCharCode(65+v.ans)}</p><p style="font-size:13px">💡 ${v.exp}</p>`;
+    item.variantResults[v.id] = false;
+    saveWrongBook();
+  }
+  result.style.display = 'block';
+}
+
+function retryAllWrong() {
+  if (wrongBook.length === 0) { showToast('错题本为空'); return; }
+  wrongBook.forEach((w, i) => {
+    // 重置原题状态
+    w.variantResults['_original'] = undefined;
+    w.mastered = false;
+  });
+  saveWrongBook();
+  renderWrongBook();
+  renderReport();
+  // 逐题弹窗重做
+  retrySingleWrong(0);
+}
+
+function closeModal() {
+  document.getElementById('retryModal').classList.remove('show');
+}
+
+// 分析报告渲染
+function renderReport() {
+  const container = document.getElementById('reportContent');
+  if (wrongBook.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-light);text-align:center;padding:40px 0">暂无错题数据，请先完成随堂测试。</p>';
+    return;
+  }
+
+  // 按知识点统计
+  const tagStats = {};
+  wrongBook.forEach(w => {
+    if (!tagStats[w.tag]) tagStats[w.tag] = { total: 0, mastered: 0 };
+    tagStats[w.tag].total++;
+    if (w.mastered) tagStats[w.tag].mastered++;
+  });
+
+  const totalWrong = wrongBook.length;
+  const totalMastered = wrongBook.filter(w => w.mastered).length;
+  const masteryRate = totalWrong > 0 ? Math.round(totalMastered / totalWrong * 100) : 0;
+
+  // 找出最薄弱的知识点
+  const weakest = Object.entries(tagStats).sort((a,b) => {
+    const rateA = a[1].total > 0 ? a[1].mastered / a[1].total : 1;
+    const rateB = b[1].total > 0 ? b[1].mastered / b[1].total : 1;
+    return rateA - rateB;
+  });
+
+  let html = '';
+  html += '<div class="stat-grid">';
+  html += `<div class="stat-box"><div class="num">${totalWrong}</div><div class="lbl">错题总数</div></div>`;
+  html += `<div class="stat-box"><div class="num">${totalMastered}</div><div class="lbl">已掌握</div></div>`;
+  html += `<div class="stat-box"><div class="num">${masteryRate}%</div><div class="lbl">掌握率</div></div>`;
+  html += `<div class="stat-box"><div class="num">${wrongBook.reduce((s,w)=>s+w.retryCount,0)}</div><div class="lbl">累计重做次数</div></div>`;
+  html += '</div>';
+
+  html += '<div class="report-section" style="margin-top:20px"><h4>📊 知识点薄弱环节分析</h4>';
+  html += '<p style="font-size:13px;color:var(--text-light);margin-bottom:12px">掌握率越低，越需要重点复习该知识点对应的课程内容。</p>';
+
+  weakest.forEach(([tag, stats]) => {
+    const rate = stats.total > 0 ? Math.round(stats.mastered / stats.total * 100) : 0;
+    const color = rate >= 80 ? 'var(--success)' : rate >= 50 ? 'var(--warning)' : 'var(--danger)';
+    html += `<div style="margin:12px 0">`;
+    html += `<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span><strong>${knowledgeMap[tag]||tag}</strong> (${stats.mastered}/${stats.total})</span><span style="color:${color}">${rate}%</span></div>`;
+    html += `<div class="stat-bar"><div class="fill" style="width:${rate}%;background:${color}"></div></div>`;
+    html += '</div>';
+  });
+  html += '</div>';
+
+  // 学习建议
+  html += '<div class="report-section" style="margin-top:20px"><h4>💡 学习建议</h4><ul style="padding-left:20px;font-size:14px">';
+  if (weakest.length > 0 && weakest[0][1].total > 0) {
+    const wkTag = weakest[0][0];
+    const wkName = knowledgeMap[wkTag] || wkTag;
+    html += `<li><strong>优先复习"${wkName}"</strong>：这是你最薄弱的知识点，建议回到课程笔记中重点阅读相关章节。</li>`;
+  }
+  if (masteryRate < 50) {
+    html += '<li>掌握率不足50%，建议先仔细阅读完整课程笔记后再重新测试。</li>';
+  } else if (masteryRate < 80) {
+    html += '<li>掌握率中等，建议对薄弱知识点做针对性复习，完成所有变式题。</li>';
+  } else {
+    html += '<li>掌握率良好！继续完成剩余变式题，巩固已掌握的知识点。</li>';
+  }
+  html += '<li>费曼学习法建议：尝试用自己的话向他人讲解错题涉及的知识点，教是最好的学。</li>';
+  html += '</ul></div>';
+
+  container.innerHTML = html;
+}
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// Tab切换
+document.querySelectorAll('#tabBar button').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('#tabBar button').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const tab = this.dataset.tab;
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(tab).classList.add('active');
+    if (tab === 'notes') renderNotes();
+    if (tab === 'quiz') renderQuiz();
+    if (tab === 'wrongbook') renderWrongBook();
+    if (tab === 'report') renderReport();
+  });
+});
+
+// 点击遮罩关闭弹窗
+document.getElementById('retryModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// 初始化
+renderNotes();
+renderQuiz();
+renderWrongBook();
+renderReport();
+</script>
+</body>
+</html>

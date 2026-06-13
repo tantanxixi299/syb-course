@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYB创业培训 - 四天课程思维导图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "PingFang SC","Microsoft YaHei",sans-serif; background: #f5f5f5; color: #333; }
+  .header { background: linear-gradient(135deg,#1a73e8,#0d47a1); color: #fff; padding: 40px 20px; text-align: center; }
+  .header h1 { font-size: 28px; margin-bottom: 8px; }
+  .header p { opacity: 0.85; font-size: 14px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+  .day-tabs { display: flex; gap: 8px; margin-bottom: 30px; flex-wrap: wrap; }
+  .day-tab { padding: 10px 24px; border: 2px solid #1a73e8; border-radius: 8px; background: #fff; color: #1a73e8; cursor: pointer; font-weight: 600; transition: all .2s; }
+  .day-tab:hover,.day-tab.active { background: #1a73e8; color: #fff; }
+  .mindmap-panel { display: none; }
+  .mindmap-panel.active { display: block; }
+  .tree { background: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  .tree-node { margin-bottom: 6px; }
+  .tree-node .label { font-weight: 700; color: #1a73e8; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 4px 0; }
+  .tree-node .label:hover { color: #0d47a1; }
+  .tree-node .label .icon { font-size: 12px; transition: transform .2s; }
+  .tree-node.collapsed > .children { display: none; }
+  .tree-node.collapsed > .label .icon { transform: rotate(-90deg); }
+  .children { margin-left: 28px; border-left: 2px solid #e0e0e0; padding-left: 16px; }
+  .children .label { font-weight: 600; color: #555; font-size: 15px; }
+  .children .children .label { font-weight: 500; color: #666; font-size: 14px; }
+  .children .children .children .label { font-weight: 400; color: #777; font-size: 13px; }
+  .highlight { background: #fff3cd; padding: 2px 6px; border-radius: 4px; font-size: 12px; margin-left: 6px; }
+  .golden { background: #e8f5e9; padding: 4px 10px; border-radius: 6px; margin-top: 12px; border-left: 3px solid #4caf50; }
+  .golden strong { color: #2e7d32; }
+  .summary-card { background: #fff; border-radius: 12px; padding: 24px; margin-top: 20px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  .summary-card h3 { color: #1a73e8; margin-bottom: 12px; border-bottom: 2px solid #e8f0fe; padding-bottom: 8px; }
+  .summary-card ul { padding-left: 20px; }
+  .summary-card li { margin: 6px 0; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>SYB 创业培训 · 四天课程思维导图</h1>
+  <p>2026年6月4日 — 6月7日 | 授课：杨景云老师 / 熊艳老师 | 笔记整理：王春尤</p>
+</div>
+
+<div class="container">
+  <div class="day-tabs">
+    <div class="day-tab active" onclick="switchDay(0)">📅 6月4日 · 评估市场</div>
+    <div class="day-tab" onclick="switchDay(1)">📅 6月5日 · 销售预测&组织</div>
+    <div class="day-tab" onclick="switchDay(2)">📅 6月6日 · 法律&税务&沙盘</div>
+    <div class="day-tab" onclick="switchDay(3)">📅 6月7日 · 资金&定价&利润</div>
+  </div>
+
+  <!-- 6月4日 -->
+  <div class="mindmap-panel active" id="day0">
+    <div class="tree" id="tree-day0"></div>
+    <div class="summary-card">
+      <h3>🔑 6月4日核心金句</h3>
+      <ul>
+        <li>「志向要大，计算要真，起步要稳」——小微企业创办12字口诀</li>
+        <li>「要找刚需且足够大的市场——不用过多推销，客户会主动找你」</li>
+        <li>「竞争对手是我们的老师，他帮我们打了样，踩了坑」</li>
+        <li>「不要和客户争论，争赢也是输」</li>
+        <li>「老板自己的工资也是成本，必须算进去！很多老板年底一算，就自己没赚到」</li>
+        <li>「胜者为王，剩者也为王——先活下去」</li>
+        <li>「宁可不赚钱，坚决不亏钱。所有成本必须算进定价里」</li>
+        <li>「先练好转化能力，再去投流放大」</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6月5日 -->
+  <div class="mindmap-panel" id="day1">
+    <div class="tree" id="tree-day1"></div>
+    <div class="summary-card">
+      <h3>🔑 6月5日核心金句</h3>
+      <ul>
+        <li>「表八（销售量预测）是最困难的核心，决定后续所有财务数据」</li>
+        <li>「市场容量 = 你所在区域范围内所有竞争对手上一年度的年总销售额之和」</li>
+        <li>「企业主只能有一个！夫妻一起创业，也要确定谁说了算」</li>
+        <li>「找最合适的人，不是找最优秀的人」</li>
+        <li>「法人不是人，法定代表人才是人」</li>
+        <li>「有限责任公司 = 仅以出资额为限承担债务，注册50万欠100万只承担50万」</li>
+        <li>「组织严谨，分工明确，责任到人」</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6月6日 -->
+  <div class="mindmap-panel" id="day2">
+    <div class="tree" id="tree-day2"></div>
+    <div class="summary-card">
+      <h3>🔑 6月6日核心金句</h3>
+      <ul>
+        <li>「优先选择个体工商户、有限责任公司，坚决规避个人独资企业、合伙企业」</li>
+        <li>「小规模纳税人季度普票≤30万，全额免征增值税」</li>
+        <li>「小微企业企业所得税优惠税率仅5%」</li>
+        <li>「法定月计薪天数21.75天，禁止按22天、26天违规折算」</li>
+        <li>「账面利润 ≠ 可用资金，现金流安全是第一准则」</li>
+        <li>「落地内控流程，用制度规避人为失误」</li>
+        <li>「AI工具使用的核心是精准提示词，人工二次审核把关」</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6月7日 -->
+  <div class="mindmap-panel" id="day3">
+    <div class="tree" id="tree-day3"></div>
+    <div class="summary-card">
+      <h3>🔑 6月7日核心金句</h3>
+      <ul>
+        <li>「90%的创业者都是拍脑袋决定，导致启动资金严重不足」</li>
+        <li>「启动资金 = 投资（开起来）+ 流动资金（转起来）」</li>
+        <li>「折旧是一种非现金成本，必须分摊到每月成本中」</li>
+        <li>「定价 = 单位成本 + 单位利润，但很多老板忘记算自己的工资」</li>
+        <li>「利润 = 销售收入 - 总成本；净利润能有5%就已经很幸福了」</li>
+        <li>「现金流量计划是最难的部分，建议小组讨论、互相检查」</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchDay(n) {
+  document.querySelectorAll('.day-tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  document.querySelectorAll('.mindmap-panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+}
+
+function buildNode(obj, depth) {
+  let html = '<div class="tree-node">';
+  const icon = obj.children && obj.children.length ? '<span class="icon">▼</span>' : '';
+  html += `<div class="label" onclick="event.stopPropagation();this.parentElement.classList.toggle('collapsed')">${icon}<span>${obj.text}</span>${obj.hl ? '<span class="highlight">'+obj.hl+'</span>' : ''}</div>`;
+  if (obj.children && obj.children.length) {
+    html += '<div class="children">';
+    obj.children.forEach(c => html += buildNode(c, depth+1));
+    html += '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+// ==================== 6月4日 ====================
+const day0 = {
+  text: 'SYB第三步：评估你的市场',
+  children: [
+    { text: '一、课程导引', children: [
+      { text: 'SYB核心目标：实实在在开公司并让它赚钱' },
+      { text: '课程成果：完成《创业计划书》（十步）' },
+      { text: '考核标准：满分100，60合格，两名人社专家评审' },
+      { text: '创业失败常见原因', hl: '★重点', children: [
+        { text: '①管理不善 — 最主要原因，缺乏老板思维' },
+        { text: '②缺乏技能和专业知识 — 知识更新速度快' },
+        { text: '③营销问题 — 老板至少要会营销自己/公司/产品' },
+        { text: '④库存管理不善 — 库存积压=积压资金' },
+        { text: '⑤意外和自然灾害 — 闷声发大财，财不外露' }
+      ]},
+      { text: '小微企业创办12字口诀', hl: '★核心', children: [
+        { text: '志向要大：保持盈利下逐步扩大' },
+        { text: '计算要真：先活下来，再活好' },
+        { text: '起步要稳：不鼓励盲目开大公司，鼓励"一人公司"' }
+      ]}
+    ]},
+    { text: '二、了解你的顾客', children: [
+      { text: '市场三要素：人（目标客户）+ 需求（真实需要）+ 购买力（支付能力）' },
+      { text: '选品核心原则', hl: '★考点', children: [
+        { text: '刚需 — 不用过多推销，客户主动购买' },
+        { text: '复购率高 — 客户持续反复购买' },
+        { text: '市场足够大 — 不是小众需求，有足够客户基数' }
+      ]},
+      { text: '策略：先有客户，再找产品。分析100个微信好友的采购需求' },
+      { text: '重要原则：不要和客户争论，争赢也是输' },
+      { text: '了解顾客的维度：年龄/性别/地点/收入/购买习惯/频率/动机' },
+      { text: '7种调研方法', hl: '★实操', children: [
+        { text: '经验判断法 / 观察法（最实用）/ 访谈法（最有深度）' },
+        { text: '实验法（如摆摊试两天）/ 问卷法 / 信息检索法 / AI辅助法' }
+      ]},
+      { text: '⚠注意事项：不要拍脑袋决定，向经营3个月以上的店学习' }
+    ]},
+    { text: '三、了解你的竞争对手', children: [
+      { text: '竞争对手 = 所有能瓜分你顾客消费预算的', hl: '★重要认知' },
+      { text: '三类竞争：同行竞争 / 跨行降维打击 / 预算竞争' },
+      { text: '正确对待竞争', children: [
+        { text: '不是敌人，是老师 → 学习+微创新' },
+        { text: '竞争强化品牌认知 → 如福彩体彩隔500米一家' },
+        { text: '竞争逼你成长 → 没有竞争者就没有精英' }
+      ]},
+      { text: '策略：胜者为王，剩者为王 — 先活下去' },
+      { text: '调研方法：伪装接触/互联网搜索/托亲友/实地体验' }
+    ]},
+    { text: '四、市场营销4P理论', hl: '★核心框架', children: [
+      { text: 'Product 产品', children: [
+        { text: '三层次：核心产品（功能）+ 形式产品（差异化）+ 附加产品（额外利益）' },
+        { text: '生命周期：投放→成长→成熟→衰退，需持续微创新' },
+        { text: '确定1-3种主打产品，不超过3种' }
+      ]},
+      { text: 'Price 价格', hl: '★重点难点', children: [
+        { text: '三条基准线：成本（下限）/ 竞争对手（参考）/ 顾客愿付（上限）' },
+        { text: '两种定价法：成本加成法 / 竞争参照法' },
+        { text: '定价技巧：价格锚定/价格折中/尾数定价/折扣vs立减' },
+        { text: '⚠老板自己的工资也是成本！必须算进去！' }
+      ]},
+      { text: 'Place 地点', children: [
+        { text: '两层含义：经营场所 + 销售渠道' },
+        { text: '选址8大因素：人流/配套/资源/劳动力/租金/政策/合同期/房东' },
+        { text: '三种渠道：直销（利润最高）/ 零售（+25%）/ 批发（层层加价）' },
+        { text: '互联网时代：懂营销可偏远选址，不懂必须靠近客户' }
+      ]},
+      { text: 'Promotion 促销', children: [
+        { text: '四种方式：广告/人员推销/营业推广/公共关系' },
+        { text: '小店月均广告费500-2000元，开业活动3-10万' },
+        { text: '投流原则：先确保有转化能力，再加大投流' },
+        { text: '转化率标准：来10人有1人下单即可投流' }
+      ]}
+    ]},
+    { text: '五、成本核算要点', children: [
+      { text: '售价 = 进货成本 + 运营分摊 + 营销分摊 + 老板工资 + 目标利润' },
+      { text: '毛利率约30%，净利润5%就已很幸福' },
+      { text: '常见误区：忘算自己工资/装修分摊/广告费/损耗' }
+    ]}
+  ]
+};
+
+// ==================== 6月5日 ====================
+const day1 = {
+  text: 'SYB第四步：销售预测·人员组织·法律形态',
+  children: [
+    { text: '第一部分：销售预测与市场容量', hl: '★基础中的基础', children: [
+      { text: '销售预测是创业计划书的基石，表八是最困难的' },
+      { text: '五大预测方法：经验/类比/试销/订单/调查' },
+      { text: '预测四步骤：全年销量→月均→淡旺季调整→确定表八数据' },
+      { text: '市场容量计算', hl: '★重点', children: [
+        { text: '公式：你所在区域所有竞争对手上一年度年销售额之和' },
+        { text: '不是全国/全省数据，是区域范围' },
+        { text: '市场占有率 = 你的年销售额 ÷ 市场总容量 × 100%' }
+      ]},
+      { text: '实际操作困难：行情难把握/账期问题/资金流转越快越好' }
+    ]},
+    { text: '第二部分：人员组成与岗位职责', children: [
+      { text: '小微企业四类人：企业主/合伙人/员工/外部顾问' },
+      { text: '企业主核心能力：定组织/定计划/定目标/领导团队' },
+      { text: '夫妻店铁律', hl: '⚠重要', children: [
+        { text: '企业主只能有一个！股份不能各占50%' },
+        { text: '夫妻创业也要确定谁说了算' }
+      ]},
+      { text: '合伙人：需书面协议（股权/利益/分工/退出），亲兄弟明算账' },
+      { text: '三定原则：定岗→定责→定人', hl: '★核心' },
+      { text: '深圳最低工资2520元/月，加社保约3700元/月/人' }
+    ]},
+    { text: '第三部分：组织结构图设计', children: [
+      { text: '小微企业可不写部门，只写岗位' },
+      { text: '画图规范：用线段不用箭头/有框框住/标注人数/外包不进图' },
+      { text: '人数必须与人员组成部分一一对应' }
+    ]},
+    { text: '第四部分：员工招聘', children: [
+      { text: '招聘六步：明确岗位→发布信息→筛选→面试→录用→试用' },
+      { text: '面试问题按逻辑顺序：开场→能力考察→深入→收尾' },
+      { text: '录用标准', hl: '★重点', children: [
+        { text: '找最合适的人，不是最优秀的人' },
+        { text: '①健康身体 ②职业道德 ③专业技能 ④沟通协调 ⑤团队合作' }
+      ]},
+      { text: '特殊岗位：出纳由老板信任的人担任' }
+    ]},
+    { text: '第五部分：企业法律形态', children: [
+      { text: '四种形态：个体户/个人独资/合伙/有限责任公司' },
+      { text: '核心区别', hl: '★重点', children: [
+        { text: '个体工商户：无限连带责任，缴纳经营所得个税' },
+        { text: '有限责任公司：有限责任（出资额为限），企业所得税' }
+      ]},
+      { text: '重要概念：法人不是人，法定代表人才是人' },
+      { text: '无限责任 vs 有限责任', children: [
+        { text: '无限责任：注册50万欠100万→还100万' },
+        { text: '有限责任：注册50万欠100万→只承担50万' }
+      ]},
+      { text: '利润分配新规：按实缴出资比例分红' }
+    ]}
+  ]
+};
+
+// ==================== 6月6日 ====================
+const day2 = {
+  text: 'SYB第五步：法律形态深化·税务筹划·沙盘实战',
+  children: [
+    { text: '一、AI工具学习方法论', children: [
+      { text: '四步流程：千问录音→AI粗加工→课件PDF合并→豆包精修' },
+      { text: '核心：精准提示词（身份+输出格式+内容逻辑）+人工审核' }
+    ]},
+    { text: '二、企业法律形态深化', hl: '★核心', children: [
+      { text: '四类主体对比', children: [
+        { text: '个体工商户 ★★★★★ 无限连带/经营所得个税/适合线下小店' },
+        { text: '有限责任公司 ★★★★★ 有限责任/企业所得税25%→小微5%' },
+        { text: '个人独资 ★★ 无限责任/风险高' },
+        { text: '合伙企业 ★ 普通合伙人无限连带/风险极高' }
+      ]},
+      { text: '选型结论：优先个体户或有限公司，坚决规避个独和合伙' },
+      { text: '深圳一窗通：全程线上秒批，最快10秒办结' },
+      { text: '绝对禁止红线：仿牌/虚开发票/不缴社保/无证经营' }
+    ]},
+    { text: '三、小微企业全税种解析', hl: '★核心重点', children: [
+      { text: '三大层级：流转税（增值税）→附加税费→所得税' },
+      { text: '增值税（小规模纳税人）', hl: '重中之重', children: [
+        { text: '普票季度≤30万：全额免征增值税' },
+        { text: '普票超出30万：全额按1%计税（非仅超额部分）' },
+        { text: '专票：只要开具就必须缴税，不能免税' },
+        { text: '筹划技巧：拆分订单、跨季度错开开票' }
+      ]},
+      { text: '附加税费：城建税+教育附加，小微企业减半后综合6%' },
+      { text: '企业所得税：基准25%，小微企业优惠仅5%' },
+      { text: '经营所得个税：5级超额累进，200万内减半' },
+      { text: '合同涉税：必须标注含税/不含税价，杜绝无票口头合作' }
+    ]},
+    { text: '四、人力资源合规', children: [
+      { text: '入职当日必须签劳动合同，逾期双倍工资赔偿' },
+      { text: '法定计薪天数21.75天，禁止22/26天违规折算' },
+      { text: '五险强制缴纳，公积金非强制' },
+      { text: '涉密岗位可约定竞业限制' }
+    ]},
+    { text: '五、SIYB沙盘实战复盘', hl: '★实操', children: [
+      { text: '沙盘规则：启动资金100+200贷款，每周固定110支出' },
+      { text: '制造商策略：保守（官方保底）+博弈（控量抬价）' },
+      { text: '零售商策略：把握第四周消费红利，设进货底价' },
+      { text: '核心收获', children: [
+        { text: '①优先守住现金流安全（账面利润≠可用资金）' },
+        { text: '②理性取舍收益，杜绝赌式追高' },
+        { text: '③深耕稳定合作，摒弃单次比价' },
+        { text: '④落地内控流程，用制度规避失误' },
+        { text: '⑤常态化周期复盘' }
+      ]}
+    ]},
+    { text: '六、20条创业避坑指南', children: [
+      { text: '税务/注册/用工/品牌/股权/资金/投资/公私账/合伙/融资' },
+      { text: '产品/品类/推广/客户/供应链/招人/资质/代持/报税/政策' }
+    ]}
+  ]
+};
+
+// ==================== 6月7日 ====================
+const day3 = {
+  text: 'SYB第六步：启动资金测算·折旧摊销·定价策略·利润计划',
+  children: [
+    { text: '第一部分：启动资金测算', hl: '★核心', children: [
+      { text: '启动资金 = 投资（开起来）+ 流动资金（转起来）' },
+      { text: '投资类：固定资产（设备/装修/车辆）+ 无形资产 + 开办费' },
+      { text: '流动资金：原材料/工资/租金/促销费/保险/水电等' },
+      { text: '⚠90%创业者拍脑袋决定，启动资金严重不足' }
+    ]},
+    { text: '第二部分：折旧与摊销', children: [
+      { text: '折旧：固定资产因使用和时间减少的价值' },
+      { text: '摊销：无形资产和开办费分期计入成本' },
+      { text: '税法规定最低折旧年限（可延长不可缩短）' },
+      { text: '⚠折旧是"非现金成本"概念，必须理解' }
+    ]},
+    { text: '第三部分：定价策略', children: [
+      { text: '成本加成定价法：售价 = 单位成本 + 单位利润' },
+      { text: '竞争参照定价法：参考竞争对手价格区间定价' },
+      { text: '⚠很多老板忘记算自己的工资！' }
+    ]},
+    { text: '第四部分：利润计划', children: [
+      { text: '利润 = 销售收入 - 总成本' },
+      { text: '销售收入 = 销售数量 × 销售价格' },
+      { text: '成本分类：固定成本 + 变动成本' },
+      { text: '净利润能有5%就已经很幸福' }
+    ]},
+    { text: '课后作业', children: [
+      { text: '基础：完成教材练习37/40，复习启动资金分类' },
+      { text: '提升：填写投资预测表（表六）+流动资金预测表（表七）' },
+      { text: '拓展：调研3个竞品价格，预测6个月现金流量' }
+    ]}
+  ]
+};
+
+document.getElementById('tree-day0').innerHTML = buildNode(day0, 0);
+document.getElementById('tree-day1').innerHTML = buildNode(day1, 0);
+document.getElementById('tree-day2').innerHTML = buildNode(day2, 0);
+document.getElementById('tree-day3').innerHTML = buildNode(day3, 0);
+</script>
+</body>
+</html>
